@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GameMatch - Discover Your Favorite Games</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              poppins: ["Poppins", "sans-serif"],
+            },
+            colors: {
+              slate: {
+                700: "#334155",
+                800: "#1e293b",
+                900: "#0f172a",
+                950: "#020617",
+              },
+              primary: "#3b82f6", 
+              secondary: "#8b5cf6", 
+              accent: "#10b981", 
+              warning: "#f59e0b", 
+              danger: "#ef4444", 
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="stylesheet" href="stylesheet/style.css" />
+  </head>
+  <body
+    class="font-poppins bg-slate-950 text-white antialiased overflow-x-hidden selection:bg-secondary selection:text-white"
+  >
+    <!-- Navbar -->
+    <nav
+      id="navbar"
+      class="fixed w-full top-0 z-50 transition-all duration-300 py-4 px-6 md:px-12 bg-transparent"
+    >
+      <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <!-- Logo -->
+        <a
+          href="#"
+          class="text-2xl font-bold tracking-wider flex items-center gap-2 group"
+        >
+          <i
+            class="fa-solid fa-gamepad text-primary group-hover:text-secondary transition-colors duration-300"
+          ></i>
+          Game<span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary"
+            >Match</span
+          >
+        </a>
+
+        <!-- Desktop Navigation -->
+        <ul class="hidden md:flex items-center space-x-8 font-semibold text-sm">
+          <li>
+            <a href="#hero" class="hover:text-primary transition-colors"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a href="#featured" class="hover:text-primary transition-colors"
+              >Featured</a
+            >
+          </li>
+          <li>
+            <a href="#catalog" class="hover:text-primary transition-colors"
+              >Games</a
+            >
+          </li>
+          <li>
+            <a href="#about" class="hover:text-primary transition-colors"
+              >About</a
+            >
+          </li>
+          <li>
+            <a href="#contact" class="hover:text-primary transition-colors"
+              >Contact</a
+            >
+          </li>
+        </ul>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          aria-label="Toggle Menu"
+          class="md:hidden text-2xl focus:outline-none text-slate-300 hover:text-white"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation -->
+      <div
+        id="mobile-menu"
+        class="hidden absolute top-full left-0 w-full bg-slate-900/95 backdrop-blur border-b border-slate-800 shadow-xl"
+      >
+        <ul class="flex flex-col text-center font-semibold py-4 space-y-4">
+          <li>
+            <a href="#hero" class="block hover:text-primary transition-colors"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="#featured"
+              class="block hover:text-primary transition-colors"
+              >Featured</a
+            >
+          </li>
+          <li>
+            <a
+              href="#catalog"
+              class="block hover:text-primary transition-colors"
+              >Games</a
+            >
+          </li>
+          <li>
+            <a href="#about" class="block hover:text-primary transition-colors"
+              >About</a
+            >
+          </li>
+          <li>
+            <a
+              href="#contact"
+              class="block hover:text-primary transition-colors"
+              >Contact</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Hero Section -->
+      <header
+        id="hero"
+        class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden"
+      >
+        <!-- Glowing Background Effects -->
+        <div
+          class="absolute top-20 left-10 w-72 h-72 bg-primary/20 rounded-full blur-[100px] pointer-events-none"
+        ></div>
+        <div
+          class="absolute bottom-20 right-10 w-96 h-96 bg-secondary/20 rounded-full blur-[120px] pointer-events-none"
+        ></div>
+
+        <div
+          class="max-w-7xl mx-auto px-6 w-full flex flex-col-reverse lg:flex-row items-center gap-12 relative z-10"
+        >
+          <!-- Text Content -->
+          <div class="flex-1 text-center lg:text-left">
+            <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6">
+              Discover Your <br />
+              <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary"
+                >Favorite Games</span
+              >
+            </h1>
+            <p
+              class="text-slate-400 text-lg md:text-xl mb-10 max-w-2xl mx-auto lg:mx-0"
+            >
+              Browse popular games from various genres and platforms. Find your
+              next adventure today.
+            </p>
+            <div
+              class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4"
+            >
+              <a
+                href="#catalog"
+                class="px-8 py-3.5 rounded-full bg-gradient-to-r from-primary to-secondary font-semibold hover:opacity-90 transition-opacity w-full sm:w-auto text-center shadow-lg shadow-primary/30"
+              >
+                Explore Games
+              </a>
+              <a
+                href="#featured"
+                class="px-8 py-3.5 rounded-full border border-slate-700 hover:bg-slate-800 transition-colors font-semibold w-full sm:w-auto text-center"
+              >
+                Featured Games
+              </a>
+            </div>
+          </div>
+      <!-- Hero Image -->
+        <div class="flex-1 flex justify-center lg:justify-end">
+        <div class="relative w-72 md:w-[450px] animate-[bounce_4s_ease-in-out_infinite]">
+        <div class="absolute inset-0 bg-primary/20 blur-[60px] rounded-full"></div>
+        
+        <img src="assets/images/hero.png" alt="GameMatch Hero" class="relative z-10 w-full h-auto drop-shadow-[0_0_30px_rgba(59,130,246,0.5)]">
+        </div>
+        </div>
+      </header>
+
+      <!-- Featured Games Section -->
+      <section
+        id="featured"
+        class="py-24 bg-slate-900 border-t border-slate-800/50"
+      >
+        <div class="max-w-7xl mx-auto px-6">
+          <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">
+            Featured <span class="text-primary">Games</span>
+          </h2>
+          <!-- Container for JS rendering -->
+          <div
+            id="featured-container"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          >
+          </div>
+        </div>
+      </section>
+
+      <!-- Search & Filter Section -->
+      <section id="search-filter" class="py-12 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-6">
+          <div
+            class="bg-slate-900/50 backdrop-blur-md border border-slate-800 rounded-2xl p-6 shadow-xl"
+          >
+            <form id="filter-form" class="flex flex-col gap-4">
+              <!-- Search -->
+              <div class="relative w-full">
+                <i
+                  class="fa-solid fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400"
+                ></i>
+                <input
+                  type="text"
+                  id="search-input"
+                  placeholder="Search games by title..."
+                  class="w-full bg-slate-800/80 border border-slate-700 rounded-xl pl-12 pr-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors text-white placeholder-slate-400"
+                />
+              </div>
+
+              <!-- Filters Grid -->
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <select
+                  id="genre-filter"
+                  aria-label="Filter by Genre"
+                  title="Filter by Genre"
+                  class="bg-slate-800/80 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors text-slate-300 appearance-none"
+                >
+                  <option value="all">All Genres</option>
+                </select>
+
+                <select
+                  id="platform-filter"
+                  aria-label="Filter by Platform"
+                  title="Filter by Platform"
+                  class="bg-slate-800/80 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors text-slate-300 appearance-none"
+                >
+                  <option value="all">All Platforms</option>
+                </select>
+
+                <select
+                  id="price-filter"
+                  aria-label="Filter by Price"
+                  title="Filter by Price"
+                  class="bg-slate-800/80 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors text-slate-300 appearance-none"
+                >
+                  <option value="all">All Prices</option>
+                  <option value="free">Free to Play</option>
+                  <option value="paid">Paid</option>
+                </select>
+
+                <select
+                  id="sort-filter"
+                  aria-label="Sort Games"
+                  title="Sort Games"
+                  class="bg-slate-800/80 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary transition-colors text-slate-300 appearance-none"
+                >
+                  <option value="default">Sort By</option>
+                  <option value="az">Name (A-Z)</option>
+                  <option value="za">Name (Z-A)</option>
+                  <option value="rating">Top Rated</option>
+                </select>
+              </div>
+
+              <!-- Reset Button -->
+              <div class="flex justify-end">
+                <button
+                  type="button"
+                  id="reset-btn"
+                  class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl px-6 py-2.5 transition-colors text-sm font-semibold text-slate-300"
+                >
+                  <i class="fa-solid fa-rotate-right"></i> Reset Filters
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Catalog Section -->
+      <section id="catalog" class="py-16 bg-slate-950 min-h-[50vh]">
+        <div class="max-w-7xl mx-auto px-6">
+          <h2 class="text-3xl md:text-4xl font-bold mb-10">
+            All <span class="text-primary">Games</span>
+          </h2>
+          <!-- Container for JS rendering -->
+          <div
+            id="catalog-container"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+          >
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="py-24 bg-slate-900 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">
+              About <span class="text-primary">GameMatch</span>
+            </h2>
+            <p class="text-slate-400 leading-relaxed">
+              GameMatch is a modern frontend web application that helps users
+              explore and discover popular games through a clean interface with
+              search, filtering, sorting, and favorites functionality.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Feature Card 1 -->
+            <article
+              class="bg-slate-800 p-8 rounded-2xl border border-slate-700 text-center hover:-translate-y-2 transition-transform duration-300"
+            >
+              <div
+                class="w-16 h-16 bg-primary/20 text-primary rounded-full flex items-center justify-center text-2xl mx-auto mb-6"
+              >
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">Fast Search</h3>
+              <p class="text-slate-400 text-sm">
+                Find your favorite games instantly with real-time search and
+                smart filtering.
+              </p>
+            </article>
+
+            <!-- Feature Card 2 -->
+            <article
+              class="bg-slate-800 p-8 rounded-2xl border border-slate-700 text-center hover:-translate-y-2 transition-transform duration-300"
+            >
+              <div
+                class="w-16 h-16 bg-secondary/20 text-secondary rounded-full flex items-center justify-center text-2xl mx-auto mb-6"
+              >
+                <i class="fa-solid fa-palette"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">Modern UI</h3>
+              <p class="text-slate-400 text-sm">
+                Experience a clean, elegant, and premium design inspired by top
+                gaming stores.
+              </p>
+            </article>
+
+            <!-- Feature Card 3 -->
+            <article
+              class="bg-slate-800 p-8 rounded-2xl border border-slate-700 text-center hover:-translate-y-2 transition-transform duration-300"
+            >
+              <div
+                class="w-16 h-16 bg-accent/20 text-accent rounded-full flex items-center justify-center text-2xl mx-auto mb-6"
+              >
+                <i class="fa-solid fa-mobile-screen"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">Responsive Design</h3>
+              <p class="text-slate-400 text-sm">
+                Looks perfectly structured whether you are on a desktop, tablet,
+                or mobile phone.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="py-24 bg-slate-950 text-center">
+        <div class="max-w-4xl mx-auto px-6">
+          <h2 class="text-3xl md:text-4xl font-bold mb-10">
+            Get in <span class="text-primary">Touch</span>
+          </h2>
+          <div class="flex flex-col sm:flex-row justify-center gap-6">
+            <a
+              href="#"
+              class="flex items-center justify-center gap-3 bg-slate-900 hover:bg-slate-800 px-8 py-4 rounded-xl border border-slate-800 transition-colors text-lg font-semibold"
+            >
+              <i class="fa-brands fa-github text-xl"></i> GitHub
+            </a>
+            <a
+              href="#"
+              class="flex items-center justify-center gap-3 bg-slate-900 hover:bg-slate-800 px-8 py-4 rounded-xl border border-slate-800 transition-colors text-lg font-semibold"
+            >
+              <i class="fa-solid fa-envelope text-xl"></i> Email
+            </a>
+            <a
+              href="#"
+              class="flex items-center justify-center gap-3 bg-slate-900 hover:bg-slate-800 px-8 py-4 rounded-xl border border-slate-800 transition-colors text-lg font-semibold"
+            >
+              <i class="fa-brands fa-instagram text-xl"></i> Instagram
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-10">
+      <div
+        class="max-w-7xl mx-auto px-6 flex flex-col items-center text-center"
+      >
+        <a
+          href="#"
+          class="text-2xl font-bold tracking-wider flex items-center gap-2 mb-6"
+        >
+          <i class="fa-solid fa-gamepad text-primary"></i>
+          Game<span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary"
+            >Match</span
+          >
+        </a>
+        <p class="text-slate-500 text-sm">
+          &copy; 2026 GameMatch. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Game Detail Modal Backdrop (Hidden by Default) -->
+    <div
+      id="modal-backdrop"
+      class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4 transition-opacity duration-300 opacity-0"
+    >
+      <!-- Game Detail Modal Content Container -->
+      <div
+        id="modal-content"
+        class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl scale-95 transition-transform duration-300"
+      >
+      </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div
+      id="toast-container"
+      aria-live="polite"
+      class="fixed bottom-6 right-6 z-[70] flex flex-col gap-3 pointer-events-none"
+    ></div>
+
+    <!-- Scripts -->
+    <script src="js/games.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
